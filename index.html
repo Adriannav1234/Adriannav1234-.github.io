@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia de Idiomas Multilingüe</title>
+  <style>
+    /* VARIABLES Y ESTILOS GLOBALES */
+    :root {
+      --primary: #2563eb;
+      --secondary: #1e293b;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --accent: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--secondary);
+      color: white;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background-color: white;
+      cursor: pointer;
+    }
+
+    /* BANNER DE BIENVENIDA DINÁMICO */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      margin-bottom: 1rem;
+      color: var(--primary);
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--bg-light);
+      padding-bottom: 0.5rem;
+    }
+
+    /* SECCIÓN DE LIBRO */
+    .book-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .book-tag {
+      display: inline-block;
+      background-color: #e0e7ff;
+      color: var(--primary);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: bold;
+      width: fit-content;
+    }
+
+    /* TABLAS RESPONSIVAS */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background-color: var(--bg-light);
+      font-weight: 600;
+    }
+
+    .badge {
+      background-color: var(--accent);
+      color: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* RESPONSIVIDAD ADICIONAL */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO Y SELECTOR DE IDIOMA -->
+  <header>
+    <div class="logo">🌍 Excellence Global</div>
+    <div>
+      <label for="langSelect" style="margin-right: 0.5rem;">Seleccionar Idioma:</label>
+      <select id="langSelect" onchange="changeLanguage()">
+        <option value="de">🇩🇪 Deutsch (Alemán)</option>
+        <option value="en" selected>🇬🇧 English (Inglés)</option>
+        <option value="fr">🇫🇷 Français (Francés)</option>
+        <option value="it">🇮🇹 Italiano (Italiano)</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- SECCIÓN DE BIENVENIDA -->
+  <section class="hero">
+    <h1 id="welcomeTitle">Welcome to your Language Portal!</h1>
+    <p id="welcomeDesc">Select a language above to see books, teachers, and student rankings.</p>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="container">
+    <div class="grid">
+      
+      <!-- TARJETA: LIBRO RECOMENDADO -->
+      <div class="card">
+        <h2 id="bookSectionTitle">📚 Libro de Curso</h2>
+        <div class="book-info">
+          <span class="book-tag" id="bookLevel">Nivel:1A -</span>
+          <h3 id="bookTitle">Cargando...</h3>
+          <p><strong>Autor:</strong> <span id="bookAuthor">-</span></p>
+          <p id="bookDesc">Descripción del libro...
+          "In this book, you will learn far beyond the French language itself; you will learn to leave shame and the fear of failure behind when learning a new language, so you can speak confidently with others in person. And remember, a new language always opens doors."</p>
+        </div>
+      </div>
+
+      <!-- TARJETA: MAESTRO ASIGNADO -->
+      <div class="card">
+        <h2 id="teacherSectionTitle">👨‍🏫 Profesor Asignado</h2>
+        <p><strong>Docente:Eber Navarro</strong> <span id="teacherName">-</span></p>
+        <p><strong>Especialidad:Frances</strong> <span id="teacherSpec">-</span></p>
+        <p><strong>Horario de Clase:7:00pam a 9:00pm</strong> <span id="teacherSchedule">-</span></p>
+      </div>
+
+    </div>
+
+    <!-- TABLA: PUNTAJE DE ALUMNOS -->
+    <div class="card" style="margin-top: 1.5rem;">
+      <h2 id="rankingTitle">🏆 Puntos de Alumnos en Tutorías</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno Denis Lopez</th>
+              <th>Tutorías no completas</th>
+              <th>Puntaje Total 5/10</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <!-- Contenido dinámico mediante JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÓGICA EN JAVASCRIPT -->
+  <script>
+    // BASE DE DATOS LOCAL
+    const languageData = {
+      de: {
+        welcomeTitle: "Herzlich Willkommen in der Sprachakademie!",
+        welcomeDesc: "Hier finden Sie Ihre Bücher, Lehrkräfte und Tutoriums-Punkte.",
+        bookTitle: "M Menschen A1.1 Kursbuch",
+        bookLevel: "A1 - A2",
+        bookAuthor: "Hueber Verlag",
+        bookDesc: "Ideal para aprender gramática práctica y comunicación cotidiana en alemán.",
+        teacherName: "Prof. Karl Weber",
+        teacherSpec: "Fonética y Gramática Alemana",
+        teacherSchedule: "Lunes y Miércoles 18:00 - 20:00",
+        students: [
+          { name: "Lukas Schmidt", sessions: 12, points: 95 },
+          { name: "Emma Fischer", sessions: 10, points: 88 },
+          { name: "Mateo García", sessions: 8, points: 82 }
+        ]
+      },
+      en: {
+        welcomeTitle: "Welcome to your Language Portal!",
+        welcomeDesc: "Select a language above to see books, teachers, and student rankings.",
+        bookTitle: "English File Upper-Intermediate",
+        bookLevel: "B2 - C1",
+        bookAuthor: "Oxford University Press",
+        bookDesc: "Enfocado en fluidez verbal, expresiones idiomáticas y redacción avanzada.",
+        teacherName: "Prof. Sarah Jenkins",
+        teacherSpec: "Conversación Fluida y Pronunciación",
+        teacherSchedule: "Martes y Jueves 17:00 - 19:00",
+        students: [
+          { name: "Sofia Martínez", sessions: 15, points: 98 },
+          { name: "John Doe", sessions: 14, points: 92 },
+          { name: "Carlos López", sessions: 11, points: 85 }
+        ]
+      },
+      fr: {
+        welcomeTitle: "Bienvenue sur votre Portail de Langues !",
+        welcomeDesc: "Consultez vos livres, vos professeurs et les points de tutorat.",
+        bookTitle: "Édito B1 Méthode de français",
+        bookLevel: "B1",
+        bookAuthor: "Didier FLE",
+        bookDesc: "Aprende la cultura francesa mientras perfeccionas tu vocabulario y dicción.",
+        teacherName: "Mme. Claire Dubois",
+        teacherSpec: "Literatura y Expresión Oral",
+        teacherSchedule: "Viernes 16:00 - 19:00",
+        students: [
+          { name: "Camille Laurent", sessions: 13, points: 94 },
+          { name: "Ana Hernández", sessions: 9, points: 86 },
+          { name: "Pierre Moreau", sessions: 7, points: 79 }
+        ]
+      },
+      it: {
+        welcomeTitle: "Benvenuti nel Portale Linguistico!",
+        welcomeDesc: "Scopri i libri di testo, i professori e i punteggi degli studenti.",
+        bookTitle: "Espresso Ragazzi A1",
+        bookLevel: "A1",
+        bookAuthor: "ALMA Edizioni",
+        bookDesc: "Método dinámico para dominar el italiano conversacional desde el primer día.",
+        teacherName: "Prof. Marco Rossi",
+        teacherSpec: "Cultura e Idioma Italiano",
+        teacherSchedule: "Sábados 09:00 - 12:00",
+        students: [
+          { name: "Giulia Bianchi", sessions: 16, points: 99 },
+          { name: "David Ruiz", sessions: 12, points: 90 },
+          { name: "Luca Verdi", sessions: 10, points: 84 }
+        ]
+      }
+    };
+
+    // FUNCIÓN PARA CAMBIAR EL IDIOMA Y ACTUALIZAR LA INTERFAZ
+    function changeLanguage() {
+      const selectedLang = document.getElementById("langSelect").value;
+      const data = languageData[selectedLang];
+
+      // Bienvenida dinámica
+      document.getElementById("welcomeTitle").textContent = data.welcomeTitle;
+      document.getElementById("welcomeDesc").textContent = data.welcomeDesc;
+
+      // Sección de Libro
+      document.getElementById("bookTitle").textContent = data.bookTitle;
+      document.getElementById("bookLevel").textContent = `Nivel: ${data.bookLevel}`;
+      document.getElementById("bookAuthor").textContent = data.bookAuthor;
+      document.getElementById("bookDesc").textContent = data.bookDesc;
+
+      // Sección del Maestro
+      document.getElementById("teacherName").textContent = data.teacherName;
+      document.getElementById("teacherSpec").textContent = data.teacherSpec;
+      document.getElementById("teacherSchedule").textContent = data.teacherSchedule;
+
+      // Tabla de Alumnos
+      const tableBody = document.getElementById("studentTableBody");
+      tableBody.innerHTML = ""; // Limpiar tabla anterior
+
+      data.students.forEach(student => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><strong>${student.name}</strong></td>
+          <td>${student.sessions} sesiones</td>
+          <td><span class="badge">${student.points} pts</span></td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // CARGAR EL IDIOMA POR DEFECTO AL INICIAR
+    document.addEventListener("DOMContentLoaded", changeLanguage);
+  </script>
+</body>
+</html>
